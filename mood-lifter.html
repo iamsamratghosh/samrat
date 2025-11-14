@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hi from Samrat!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #fefcea, #f1daff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #4a148c;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #6a1b9a;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .quote-box {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      color: #2e7d32;
+      min-height: 60px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .animation {
+      margin-top: 1rem;
+      font-size: 2rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hi, glad you visited my page! 😊</h1>
+  <p>How are you feeling today? Pick a card below 👇</p>
+
+  <div class="card-container">
+    <div class="card" onclick="showQuote('happy')">😊 Happy</div>
+    <div class="card" onclick="showQuote('sad')">😔 Sad</div>
+    <div class="card" onclick="showQuote('tired')">😴 Tired</div>
+    <div class="card" onclick="showQuote('anxious')">😟 Anxious</div>
+    <div class="card" onclick="showQuote('excited')">🤩 Excited</div>
+    <div class="card" onclick="showQuote('angry')">😡 Angry</div>
+    <div class="card" onclick="showQuote('loved')">😍 Loved</div>
+    <div class="card" onclick="showQuote('meh')">😐 Meh</div>
+    <div class="card" onclick="showQuote('overwhelmed')">🤯 Overwhelmed</div>
+    <div class="card" onclick="showQuote('calm')">🧘 Calm</div>
+  </div>
+
+  <div class="quote-box" id="quoteBox"></div>
+  <div class="animation" id="animationBox"></div>
+
+  <footer>© 2025 Samrat Ghosh. All rights reserved.</footer>
+
+  <audio autoplay loop muted id="bgMusic">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5e6e6c3b5f.mp3?filename=calm-ambient-110397.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const quotes = {
+      happy: { text: "Keep shining — your joy is contagious! ✨", animation: "🎉🎊✨" },
+      sad: { text: "Even the darkest night will end and the sun will rise. 🌅", animation: "🌸🌼💖" },
+      tired: { text: "Rest if you must, but don’t quit. 💪", animation: "😌🛌🌙" },
+      anxious: { text: "Breathe. You’ve survived 100% of your worst days. 🌬️", animation: "🌿🕊️💫" },
+      excited: { text: "Ride the wave of excitement — amazing things await! 🌈", animation: "🚀🌟🎈" },
+      angry: { text: "Let it out, then let it go. Peace is power. 🧘‍♂️", animation: "🔥💨🌊" },
+      loved: { text: "You are deeply loved. Never forget that. ❤️", animation: "💖🌹💞" },
+      meh: { text: "It’s okay to feel neutral. Tomorrow is a new canvas. 🎨", animation: "☁️🌤️🖌️" },
+      overwhelmed: { text: "One step at a time. You’ve got this. 🧗", animation: "🌀🧠🌟" },
+      calm: { text: "Stillness speaks. Enjoy the peace. 🌿", animation: "🍃🕊️🌸" }
+    };
+
+    function showQuote(mood) {
+      const quote = quotes[mood];
+      document.getElementById('quoteBox').innerText = quote.text;
+      document.getElementById('animationBox').innerText = quote.animation;
+
+      if (['happy', 'excited', 'loved'].includes(mood)) {
+        confettiBurst();
+      }
+    }
+
+    function confettiBurst() {
+      const duration = 1000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+  </script>
+</body>
+</html>
