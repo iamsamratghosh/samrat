@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hi from Samrat!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #fefcea, #f1daff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #4a148c;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      max-width: 600px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #6a1b9a;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal-content {
+      background: white;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .close {
+      float: right;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="welcomeMessage">Hi, glad you visited my page! 😊</h1>
+  <p>How are you feeling today? Pick a card below 👇</p>
+
+  <div class="card-container">
+    <div class="card" onclick="showQuote('happy')">😊 Happy</div>
+    <div class="card" onclick="showQuote('sad')">😔 Sad</div>
+    <div class="card" onclick="showQuote('tired')">😴 Tired</div>
+    <div class="card" onclick="showQuote('anxious')">😟 Anxious</div>
+    <div class="card" onclick="showQuote('excited')">🤩 Excited</div>
+    <div class="card" onclick="showQuote('angry')">😡 Angry</div>
+    <div class="card" onclick="showQuote('loved')">😍 Loved</div>
+    <div class="card" onclick="showQuote('meh')">😐 Meh</div>
+    <div class="card" onclick="showQuote('overwhelmed')">🤯 Overwhelmed</div>
+    <div class="card" onclick="showQuote('calm')">🧘 Calm</div>
+  </div>
+
+  <!-- Modal Popup -->
+  <div id="quoteModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalGreeting"></h2>
+      <p id="modalQuote"></p>
+      <div id="modalAnimation" style="font-size:2rem;"></div>
+    </div>
+  </div>
+
+  <footer>© 2025 Samrat Ghosh. All rights reserved.</footer>
+
+  <audio autoplay loop muted id="bgMusic">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5e6e6c3b5f.mp3?filename=calm-ambient-110397.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    let visitorName = "";
+
+    window.onload = function() {
+      visitorName = prompt("Hi there! What's your name?");
+      if (visitorName) {
+        document.getElementById('welcomeMessage').innerText = `Hi ${visitorName}, glad you visited my page! 😊`;
+      }
+    };
+
+    const quotes = {
+      happy: { text: "Keep shining — your joy is contagious! ✨", animation: "🎉🎊✨" },
+      sad: { text: "Even the darkest night will end and the sun will rise. 🌅", animation: "🌸🌼💖" },
+      tired: { text: "Rest if you must, but don’t quit. 💪", animation: "😌🛌🌙" },
+      anxious: { text: "Breathe. You’ve survived 100% of your worst days. 🌬️", animation: "🌿🕊️💫" },
+      excited: { text: "Ride the wave of excitement — amazing things await! 🌈", animation: "🚀🌟🎈" },
+      angry: { text: "Let it out, then let it go. Peace is power. 🧘‍♂️", animation: "🔥💨🌊" },
+      loved: { text: "You are deeply loved. Never forget that. ❤️", animation: "💖🌹💞" },
+      meh: { text: "It’s okay to feel neutral. Tomorrow is a new canvas. 🎨", animation: "☁️🌤️🖌️" },
+      overwhelmed: { text: "One step at a time. You’ve got this. 🧗", animation: "🌀🧠🌟" },
+      calm: { text: "Stillness speaks. Enjoy the peace. 🌿", animation: "🍃🕊️🌸" }
+    };
+
+    function showQuote(mood) {
+      const quote = quotes[mood];
+      document.getElementById('modalGreeting').innerText = `${visitorName}, here's something for you:`;
+      document.getElementById('modalQuote').innerText = quote.text;
+      document.getElementById('modalAnimation').innerText = quote.animation;
+      document.getElementById('quoteModal').style.display = "block";
+
+      if (['happy', 'excited', 'loved'].includes(mood)) {
+        confettiBurst();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('quoteModal').style.display = "none";
+    }
+
+    function confettiBurst() {
+      const duration = 1000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+  </script>
+</body>
+</html>
